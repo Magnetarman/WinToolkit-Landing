@@ -1,7 +1,7 @@
 /**
- * Script per generare i dati GitHub e salvarli in public/github-data.json
- * Eseguire con: node scripts/generate-github-data.mjs
- * oppure come parte del build: npm run build
+ * Script to generate GitHub data and save it to public/github-data.json
+ * Run with: node scripts/generate-github-data.mjs
+ * or as part of the build: npm run build
  */
 
 import { writeFileSync, readFileSync } from "fs";
@@ -37,7 +37,7 @@ if (GITHUB_TOKEN) {
 async function fetchJSON(url) {
   const res = await fetch(url, { headers });
   if (!res.ok) {
-    console.error(`Errore fetch ${url}: ${res.status}`);
+    console.error(`Fetch error ${url}: ${res.status}`);
     return null;
   }
   return res.json();
@@ -46,14 +46,14 @@ async function fetchJSON(url) {
 async function fetchText(url) {
   const res = await fetch(url, { headers });
   if (!res.ok) {
-    console.error(`Errore fetch ${url}: ${res.status}`);
+    console.error(`Fetch error ${url}: ${res.status}`);
     return null;
   }
   return res.text();
 }
 
 async function generateGitHubData() {
-  console.log("🔄 Generazione dati GitHub...");
+  console.log("🔄 Generating GitHub data...");
 
   try {
     // Fetch all PRs (open + closed) for the count
@@ -157,7 +157,7 @@ async function generateGitHubData() {
         a.date.localeCompare(b.date),
       );
     } catch (e) {
-      console.error("Errore fetching main commits:", e.message);
+      console.error("Error fetching main commits:", e.message);
     }
 
     // Fetch commit data for dev branch
@@ -226,7 +226,7 @@ async function generateGitHubData() {
         a.date.localeCompare(b.date),
       );
     } catch (e) {
-      console.error("Errore fetching dev commits:", e.message);
+      console.error("Error fetching dev commits:", e.message);
     }
 
     // Fetch contributors - get from both main and Dev branches
@@ -244,7 +244,22 @@ async function generateGitHubData() {
 
       const uniqueUsers = new Map();
 
-      const isBot = (login) => login === "dependabot[bot]" || login.toLowerCase().includes("dependabot");
+      const EXCLUDED_BOT_LOGINS = new Set([
+        "github-actions[bot]",
+        "dependabot[bot]",
+        "dependabot",
+      ]);
+
+      const isBot = (login) => {
+        if (!login) return true;
+        const normalized = login.trim().toLowerCase();
+        return (
+          EXCLUDED_BOT_LOGINS.has(normalized) ||
+          normalized.endsWith("[bot]") ||
+          normalized.endsWith("-bot") ||
+          normalized.includes("github-actions")
+        );
+      };
 
       // Add contributors from main branch
       if (contribRes) {
@@ -360,7 +375,7 @@ async function generateGitHubData() {
         );
       }
     } catch (e) {
-      console.error("Errore fetching contributors:", e.message);
+      console.error("Error fetching contributors:", e.message);
     }
 
     // Build the final data object
@@ -381,14 +396,14 @@ async function generateGitHubData() {
     // Write to file
     writeFileSync(OUTPUT_FILE, JSON.stringify(data, null, 2), "utf-8");
 
-    console.log("✅ Dati GitHub generati con successo!");
-    console.log(`   - Stelle: ${data.data.stars}`);
+    console.log("✅ GitHub data generated successfully!");
+    console.log(`   - Stars: ${data.data.stars}`);
     console.log(`   - Main commits: ${mainCommits.total}`);
     console.log(`   - Dev commits: ${devCommits.total}`);
-    console.log(`   - Contributori: ${contributors.length}`);
+    console.log(`   - Contributors: ${contributors.length}`);
     console.log(`   - File: ${OUTPUT_FILE}`);
   } catch (error) {
-    console.error("❌ Errore durante la generazione dei dati:", error.message);
+    console.error("❌ Error while generating data:", error.message);
     process.exit(1);
   }
 }
