@@ -2,6 +2,8 @@ export const translations = {
   it: {
     hero: {
       tagline: "Il Tool Powershell definitivo per sopravvivere a Windows",
+      ariaLabel: "WinToolkit - Tool PowerShell per Windows",
+      logoAlt: "WinToolkit - Logo ufficiale del tool PowerShell per Windows",
     },
     description: {
       title: "Cos'è WinToolkit?",
@@ -37,6 +39,9 @@ export const translations = {
       devShort: "Dev",
       gui: "Versione GUI",
       guiShort: "GUI",
+      stableAria: "Visualizza versione stabile",
+      devAria: "Visualizza versione di sviluppo",
+      guiAria: "Visualizza versione GUI",
       stableDesc:
         "La versione stabile e testata. Consigliata per l'uso quotidiano e per tutti gli utenti che cercano affidabilità.",
       devDesc:
@@ -71,12 +76,18 @@ export const translations = {
       mainBranch: "Ramo Main",
       devBranch: "Ramo Dev",
       totalCommits: "Commit Totali",
+      totalCommitsOnBranch: "Totale commit sul ramo",
       lastCommit: "Ultimo commit",
       developmentTrend: "Andamento Sviluppo",
       commitFreq: "Frequenza commit delle ultime 24 settimane",
       contributorsTitle: "Contributori Ramo Dev",
       noContributors: "Nessun contributore trovato",
       noData: "Nessun dato disponibile",
+      mainBranchAria: "Visualizza statistiche ramo Main",
+      devBranchAria: "Visualizza statistiche ramo Dev",
+      contributorAvatarAlt: "Avatar del contributore",
+      contributorAvatarAltSuffix: "su GitHub",
+      locale: "it-IT",
     },
     community: {
       title: "Partecipa al progetto",
@@ -88,16 +99,35 @@ export const translations = {
       youtubeTitle: "Iscriviti al Canale",
       youtubeDesc: "Rimani aggiornato con i video tutorial e le live.",
       italianOnly: "Italian Language Only",
+      telegramAria: "Gruppo di discussione Telegram (apre in una nuova finestra)",
+      githubAria: "Repository GitHub (apre in una nuova finestra)",
+      youtubeAria: "Canale YouTube (apre in una nuova finestra)",
+      starsChartAlt:
+        "Grafico della cronologia delle stelle GitHub - Andamento delle stelle del progetto WinToolkit nel tempo",
     },
     youtube: {
       title: "Prossima Live Youtube",
       viewPlaylist: "Vedi tutta la playlist",
       italianOnly: "Italian Language Only",
+      iframeTitle: "Ultimo video dalla playlist WinToolkit",
     },
     footer: {
       slogan: "Sopravvivi a Windows, con stile",
-      version: "WinToolkit Landing Page V 1.4.1 - Designed By",
+      version: "WinToolkit Landing Page V 1.5.0 - Designed By",
       codedBy: "| Coded by Gemini",
+      ariaLabel: "Informazioni footer WinToolkit",
+      logoAlt: "WinToolkit Logo - Tool PowerShell per Windows",
+      githubLinkText: "Github Repo",
+      githubAria: "Visita la repository Github di WinToolkit",
+      telegramLinkText: "Feed Telegram",
+      telegramAria: "Segui il feed Telegram di WinToolkit",
+      siteAria: "Sito web di Magnetarman (apre in una nuova finestra)",
+    },
+    copyCommand: {
+      copied: "Copiato",
+      copy: "Copia",
+      copiedAria: "Comando copiato",
+      copyAria: "Copia comando negli appunti",
     },
     switch: {
       it: "IT",
@@ -111,6 +141,8 @@ export const translations = {
   en: {
     hero: {
       tagline: "Master Windows with Ease",
+      ariaLabel: "WinToolkit - PowerShell tool for Windows",
+      logoAlt: "WinToolkit - official logo of the PowerShell tool for Windows",
     },
     description: {
       title: "What is WinToolkit?",
@@ -146,6 +178,9 @@ export const translations = {
       devShort: "Dev",
       gui: "GUI Version",
       guiShort: "GUI",
+      stableAria: "View stable version",
+      devAria: "View development version",
+      guiAria: "View GUI version",
       stableDesc:
         "The stable and tested version. Recommended for daily use and for all users seeking reliability.",
       devDesc:
@@ -180,12 +215,18 @@ export const translations = {
       mainBranch: "Main Branch",
       devBranch: "Dev Branch",
       totalCommits: "Total Commits",
+      totalCommitsOnBranch: "Total commits on the",
       lastCommit: "Last commit",
       developmentTrend: "Development Trend",
       commitFreq: "Commit frequency of the last 24 weeks",
       contributorsTitle: "Dev Branch Contributors",
       noContributors: "No contributors found",
       noData: "No data available",
+      mainBranchAria: "View Main branch statistics",
+      devBranchAria: "View Dev branch statistics",
+      contributorAvatarAlt: "Avatar of contributor",
+      contributorAvatarAltSuffix: "on GitHub",
+      locale: "en-US",
     },
     community: {
       title: "Join the project",
@@ -196,16 +237,35 @@ export const translations = {
       youtubeTitle: "Subscribe to Channel",
       youtubeDesc: "Stay updated with tutorial videos and live streams.",
       italianOnly: "Italian Language Only",
+      telegramAria: "Telegram discussion group (opens in a new window)",
+      githubAria: "GitHub repository (opens in a new window)",
+      youtubeAria: "YouTube channel (opens in a new window)",
+      starsChartAlt:
+        "GitHub star history chart - WinToolkit project star trend over time",
     },
     youtube: {
       title: "Next YouTube Live",
       viewPlaylist: "View full playlist",
       italianOnly: "Italian Language Only",
+      iframeTitle: "Latest video from the WinToolkit playlist",
     },
     footer: {
-      slogan: "Survive Windows, with style",
-      version: "WinToolkit Landing Page V 1.4.1 - Designed By",
+      slogan: "Master Windows with Ease",
+      version: "WinToolkit Landing Page V 1.5.0 - Designed By",
       codedBy: "| Coded by Gemini",
+      ariaLabel: "WinToolkit footer information",
+      logoAlt: "WinToolkit logo - PowerShell tool for Windows",
+      githubLinkText: "GitHub Repo",
+      githubAria: "Visit the WinToolkit GitHub repository",
+      telegramLinkText: "Telegram Feed",
+      telegramAria: "Follow the WinToolkit Telegram feed",
+      siteAria: "Magnetarman website (opens in a new window)",
+    },
+    copyCommand: {
+      copied: "Copied",
+      copy: "Copy",
+      copiedAria: "Command copied",
+      copyAria: "Copy command to clipboard",
     },
     switch: {
       it: "IT",
