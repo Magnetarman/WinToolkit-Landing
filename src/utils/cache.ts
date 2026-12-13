@@ -1,8 +1,8 @@
 import type { CacheEntry, CommitData, Contributor } from "../types";
 
 const CACHE_KEY = "wintoolkit_github_cache";
-export const CACHE_TTL_MS = 60 * 60 * 1000; // 1 ora
-export const DAILY_REFRESH_TTL_MS = 24 * 60 * 60 * 1000; // 24 ore
+export const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+export const DAILY_REFRESH_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
 export function clearCache() {
   try {
@@ -34,7 +34,7 @@ export function writeCache(
     const entry: CacheEntry = { timestamp: Date.now(), data };
     localStorage.setItem(CACHE_KEY, JSON.stringify(entry));
   } catch {
-    // localStorage non disponibile (es. Safari private mode) — ignoriamo
+    // localStorage unavailable (e.g. Safari private mode) - ignoring
   }
 }
 
