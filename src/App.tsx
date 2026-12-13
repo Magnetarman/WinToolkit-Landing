@@ -52,7 +52,7 @@ function AppContent() {
           <DescriptionBox />
         </LazySection>
 
-        {/* Avvia WinToolkit Macro Section - Lazy loaded */}
+        {/* Launch WinToolkit macro section - Lazy loaded */}
         <LazySection key={`req-${language}`}>
           <RequirementsSection />
         </LazySection>
@@ -69,7 +69,7 @@ function AppContent() {
           <RepositoryStatus />
         </LazySection>
 
-        {/* Partecipa al progetto - Lazy loaded */}
+        {/* Join the project - Lazy loaded */}
         <LazySection key={`comm-${language}`}>
           <CommunitySection />
         </LazySection>
