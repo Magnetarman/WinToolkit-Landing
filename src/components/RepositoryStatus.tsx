@@ -16,6 +16,22 @@ import { useTranslation } from "../i18n/LanguageContext";
 
 type BranchTab = "main" | "dev";
 
+const EXCLUDED_BOT_LOGINS = new Set([
+  "github-actions[bot]",
+  "dependabot[bot]",
+  "dependabot",
+]);
+
+function isBotContributor(login: string): boolean {
+  const normalized = login.trim().toLowerCase();
+  return (
+    EXCLUDED_BOT_LOGINS.has(normalized) ||
+    normalized.endsWith("[bot]") ||
+    normalized.endsWith("-bot") ||
+    normalized.includes("github-actions")
+  );
+}
+
 export function RepositoryStatus() {
   const [activeBranch, setActiveBranch] = useState<BranchTab>("main");
   const { data, loading, error } = useOnlineGitHubData();
@@ -28,6 +44,9 @@ export function RepositoryStatus() {
         ? data.devCommits
         : null;
   const branchLabel = activeBranch === "main" ? t.repoStatus.mainBranch : t.repoStatus.devBranch;
+  const visibleContributors = (data?.contributors ?? []).filter(
+    (contributor) => !isBotContributor(contributor.login),
+  );
 
   // Get last 24 weeks for the chart
   const weeklyData = branchData?.weekly?.slice(-24) || [];
@@ -137,7 +156,7 @@ export function RepositoryStatus() {
         <div className="flex flex-col sm:flex-row border-b border-white/10 mb-6 sm:mb-8">
           <button
             onClick={() => setActiveBranch("main")}
-            aria-label="Visualizza statistiche ramo Main"
+            aria-label={t.repoStatus.mainBranchAria}
             aria-pressed={activeBranch === "main"}
             className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 text-sm font-semibold tracking-wide transition-all duration-300 relative min-h-[44px] ${
               activeBranch === "main"
@@ -167,7 +186,7 @@ export function RepositoryStatus() {
 
           <button
             onClick={() => setActiveBranch("dev")}
-            aria-label="Visualizza statistiche ramo Dev"
+            aria-label={t.repoStatus.devBranchAria}
             aria-pressed={activeBranch === "dev"}
             className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 text-sm font-semibold tracking-wide transition-all duration-300 relative min-h-[44px] ${
               activeBranch === "dev"
@@ -231,7 +250,7 @@ export function RepositoryStatus() {
                   )}
                 </div>
                 <p className="text-xs sm:text-sm text-slate-500 mt-2 font-light">
-                  Totale commit sul ramo {branchLabel}
+                  {t.repoStatus.totalCommitsOnBranch} {branchLabel}
                 </p>
               </div>
               {/* Last commit info */}
@@ -246,7 +265,7 @@ export function RepositoryStatus() {
                   <div className="text-right">
                     <p className="text-white font-medium text-sm sm:text-base">
                       {new Date(branchData.lastCommit).toLocaleDateString(
-                        "it-IT",
+                        t.repoStatus.locale,
                         {
                           day: "2-digit",
                           month: "short",
@@ -258,7 +277,7 @@ export function RepositoryStatus() {
                       className={`${activeBranch === "main" ? "text-cyan-300" : "text-red-300"} text-xs sm:text-sm`}
                     >
                       {new Date(branchData.lastCommit).toLocaleTimeString(
-                        "it-IT",
+                        t.repoStatus.locale,
                         {
                           hour: "2-digit",
                           minute: "2-digit",
@@ -369,7 +388,7 @@ export function RepositoryStatus() {
                           {/* Month labels (roughly every 4 weeks) */}
                           {index % 4 === 0 && (
                             <span className="absolute -bottom-6 text-[9px] sm:text-[10px] text-slate-500 font-medium tracking-wider">
-                              {new Date(week.date).toLocaleDateString("it-IT", {
+                              {new Date(week.date).toLocaleDateString(t.repoStatus.locale, {
                                 month: "short",
                               })}
                             </span>
@@ -400,7 +419,7 @@ export function RepositoryStatus() {
           </div>
         </div>
 
-        {/* Separator: Contributori Ramo Dev */}
+        {/* Separator: Dev Branch Contributors */}
         <div className="relative py-4 sm:py-6 mb-4">
           <div className="absolute inset-0 flex items-center" aria-hidden="true">
             <div className="w-full border-t border-white/10" />
@@ -414,9 +433,9 @@ export function RepositoryStatus() {
 
         {/* Contributors Section */}
         <div className="pt-2 sm:pt-4">
-          {data?.contributors && data.contributors.length > 0 ? (
+          {visibleContributors.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
-              {data.contributors.map((contributor) => (
+              {visibleContributors.map((contributor) => (
                 <a
                   key={contributor.login}
                   href={contributor.html_url}
@@ -426,7 +445,7 @@ export function RepositoryStatus() {
                 >
                   <img
                     src={contributor.avatar_url}
-                    alt={`Avatar del contributore ${contributor.login} su GitHub`}
+                    alt={`${t.repoStatus.contributorAvatarAlt} ${contributor.login} ${t.repoStatus.contributorAvatarAltSuffix}`}
                     className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-white/20 mb-2 sm:mb-3 group-hover:border-cyan-500/50 transition-all duration-300"
                     loading="lazy"
                     decoding="async"
