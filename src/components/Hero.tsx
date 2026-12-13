@@ -12,7 +12,7 @@ export function Hero() {
       transition={{ duration: 0.8 }}
       className="pt-24 pb-4 lg:pt-32 lg:pb-8 px-4 sm:px-6"
       role="banner"
-      aria-label="WinToolkit - Tool PowerShell per Windows"
+      aria-label={t.hero.ariaLabel}
     >
       <div className="max-w-4xl mx-auto text-center">
         <div className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mb-8">
@@ -23,7 +23,7 @@ export function Hero() {
             <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-tr from-cyan-500/20 to-fuchsia-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <img
               src="/wintoolkit/WinToolkit-icon.png"
-              alt="WinToolkit - Logo ufficiale del tool PowerShell per Windows"
+              alt={t.hero.logoAlt}
               className="w-full h-full object-cover rounded-3xl bg-black/50 relative z-10"
               width={128}
               height={128}
