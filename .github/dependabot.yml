@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # GitHub Actions — aggiorna i SHA delle action pinned
+  # GitHub Actions — update pinned action SHAs
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -12,7 +12,7 @@ updates:
         patterns:
           - "*"
 
-  # npm — aggiorna le dipendenze del progetto
+  # npm — update project dependencies
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
