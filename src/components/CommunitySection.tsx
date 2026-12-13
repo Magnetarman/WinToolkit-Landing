@@ -33,7 +33,7 @@ export function CommunitySection() {
               href="https://t.me/GlitchTalkGroup"
               target="_blank"
               rel="noreferrer"
-              aria-label="Gruppo di discussione Telegram (apre in una nuova finestra)"
+              aria-label={t.community.telegramAria}
               className="relative bg-white/[0.02] backdrop-blur-xl rounded-[2rem] p-4 sm:p-6 shadow-2xl border border-white/10 flex flex-col items-center text-center hover:-translate-y-2 hover:bg-white/[0.08] hover:border-white/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3),0_0_30px_rgba(6,182,212,0.1)] transition-all duration-500 group min-h-[44px] focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-[#050505]"
             >
               <div className="p-3 sm:p-4 bg-blue-500/20 rounded-2xl border border-blue-500/30 mb-3 sm:mb-4 group-hover:scale-110 group-hover:bg-blue-500/30 group-hover:border-blue-500/40 transition-all duration-500 backdrop-blur-md">
@@ -62,7 +62,7 @@ export function CommunitySection() {
               href="https://github.com/Magnetarman/WinToolkit"
               target="_blank"
               rel="noreferrer"
-              aria-label="Repository GitHub (apre in una nuova finestra)"
+              aria-label={t.community.githubAria}
               className="bg-white/[0.02] backdrop-blur-xl rounded-[2rem] p-4 sm:p-6 shadow-2xl border border-white/10 flex flex-col items-center text-center hover:-translate-y-2 hover:bg-white/[0.08] hover:border-white/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3),0_0_30px_rgba(250,204,21,0.1)] transition-all duration-500 group min-h-[44px] focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2 focus:ring-offset-[#050505]"
             >
               <div className="p-3 sm:p-4 bg-yellow-500/20 rounded-2xl border border-yellow-500/30 mb-3 sm:mb-4 group-hover:scale-110 group-hover:bg-yellow-500/30 group-hover:border-yellow-500/40 transition-all duration-500 backdrop-blur-md">
@@ -81,7 +81,7 @@ export function CommunitySection() {
               href="https://www.youtube.com/@magnetarman?sub_confirmation=1"
               target="_blank"
               rel="noreferrer"
-              aria-label="Canale Play (apre in una nuova finestra)"
+              aria-label={t.community.youtubeAria}
               className="relative bg-white/[0.02] backdrop-blur-xl rounded-[2rem] p-4 sm:p-6 shadow-2xl border border-white/10 flex flex-col items-center text-center hover:-translate-y-2 hover:bg-white/[0.08] hover:border-white/20 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3),0_0_30px_rgba(239,68,68,0.1)] transition-all duration-500 group min-h-[44px] focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-[#050505]"
             >
               <div className="p-3 sm:p-4 bg-red-500/20 rounded-2xl border border-red-500/30 mb-3 sm:mb-4 group-hover:scale-110 group-hover:bg-red-500/30 group-hover:border-red-500/40 transition-all duration-500 backdrop-blur-md">
@@ -120,7 +120,7 @@ export function CommunitySection() {
           >
             <img
               src="https://repostars.dev/api/embed?repo=Magnetarman%2FWinToolkit&theme=dark"
-              alt="Grafico della cronologia delle stelle GitHub - Andamento delle stelle del progetto WinToolkit nel tempo"
+              alt={t.community.starsChartAlt}
               loading="lazy"
               decoding="async"
               width={800}
