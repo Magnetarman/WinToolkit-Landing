@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { Copy, Check } from "lucide-react";
 import type { CommandColor } from "../types";
+import { useTranslation } from "../i18n/LanguageContext";
 
 interface CopyCommandProps {
   command: string;
@@ -9,6 +10,7 @@ interface CopyCommandProps {
 
 export function CopyCommand({ command, color }: CopyCommandProps) {
   const [copied, setCopied] = useState(false);
+  const { t } = useTranslation();
 
   const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(command);
@@ -43,17 +45,17 @@ export function CopyCommand({ command, color }: CopyCommandProps) {
       </code>
       <button
         onClick={handleCopy}
-        aria-label={copied ? "Comando copiato" : "Copia comando negli appunti"}
+        aria-label={copied ? t.copyCommand.copiedAria : t.copyCommand.copyAria}
         className={`w-full md:w-auto px-3 sm:px-4 py-2 rounded-lg font-medium text-sm transition-all duration-300 flex items-center justify-center gap-2 min-h-[44px] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#050505] ${color === "cyan" ? "focus:ring-cyan-500" : color === "red" ? "focus:ring-red-500" : color === "violet" ? "focus:ring-violet-500" : "focus:ring-fuchsia-500"} ${buttonClasses}`}
       >
         {copied ? (
           <>
             <Check size={16} />{" "}
-            <span className="hidden sm:inline">Copiato</span>
+            <span className="hidden sm:inline">{t.copyCommand.copied}</span>
           </>
         ) : (
           <>
-            <Copy size={16} /> <span className="hidden sm:inline">Copia</span>
+            <Copy size={16} /> <span className="hidden sm:inline">{t.copyCommand.copy}</span>
           </>
         )}
       </button>
