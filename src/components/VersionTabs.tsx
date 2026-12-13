@@ -18,7 +18,7 @@ export function VersionTabs() {
       transition={{ duration: 0.6 }}
       className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 md:py-16"
     >
-      {/* Versione Stabile / Dev — tabbed container */}
+      {/* Stable / Dev - tabbed container */}
       <div className="bg-white/[0.03] backdrop-blur-2xl rounded-[2.5rem] shadow-2xl shadow-black/40 border border-white/10 relative overflow-hidden mb-12 sm:mb-16">
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent" />
 
@@ -26,7 +26,7 @@ export function VersionTabs() {
         <div className="flex flex-col sm:flex-row border-b border-white/10">
           <button
             onClick={() => setActiveVersionTab("stable")}
-            aria-label="Visualizza versione stabile"
+            aria-label={t.versionTabs.stableAria}
             aria-pressed={activeVersionTab === "stable"}
             className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 md:py-5 text-sm font-semibold tracking-wide transition-all duration-300 relative min-h-[44px] ${
               activeVersionTab === "stable"
@@ -59,7 +59,7 @@ export function VersionTabs() {
 
           <button
             onClick={() => setActiveVersionTab("dev")}
-            aria-label="Visualizza versione di sviluppo"
+            aria-label={t.versionTabs.devAria}
             aria-pressed={activeVersionTab === "dev"}
             className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 md:py-5 text-sm font-semibold tracking-wide transition-all duration-300 relative min-h-[44px] ${
               activeVersionTab === "dev"
@@ -93,7 +93,7 @@ export function VersionTabs() {
 
           <button
             onClick={() => setActiveVersionTab("gui")}
-            aria-label="Visualizza versione GUI"
+            aria-label={t.versionTabs.guiAria}
             aria-pressed={activeVersionTab === "gui"}
             className={`flex items-center justify-center gap-2 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 md:py-5 text-sm font-semibold tracking-wide transition-all duration-300 relative min-h-[44px] ${
               activeVersionTab === "gui"
