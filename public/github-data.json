@@ -226,14 +226,6 @@
         "contributions": 0,
         "prs": 6,
         "issues": 26
-      },
-      {
-        "login": "github-actions[bot]",
-        "avatar_url": "https://avatars.githubusercontent.com/in/15368?v=4",
-        "html_url": "https://github.com/apps/github-actions",
-        "contributions": 0,
-        "prs": 0,
-        "issues": 0
       }
     ]
   }
