@@ -9,7 +9,7 @@ export function Footer() {
     <footer
       className="bg-black/40 backdrop-blur-3xl border-t border-white/10 pt-12 sm:pt-16 pb-6 sm:pb-8 mt-8 sm:mt-12 rounded-t-[3rem] px-4 sm:px-6 relative overflow-hidden"
       role="contentinfo"
-      aria-label="Informazioni footer WinToolkit"
+      aria-label={t.footer.ariaLabel}
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 sm:gap-8 relative z-10 mb-8 sm:mb-12">
@@ -17,7 +17,7 @@ export function Footer() {
           <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/5 rounded-2xl flex items-center justify-center shadow-inner shadow-white/5 border border-white/10 backdrop-blur-md overflow-hidden p-1.5">
             <img
               src="/wintoolkit/WinToolkit-icon.png"
-              alt="WinToolkit Logo - Tool PowerShell per Windows"
+              alt={t.footer.logoAlt}
               className="w-full h-full object-contain"
               width={56}
               height={56}
@@ -38,14 +38,14 @@ export function Footer() {
           <FooterLink
             href="https://github.com/Magnetarman/WinToolkit"
             icon={<GitBranch size={18} />}
-            text="Github Repo"
-            ariaLabel="Visita la repository Github di WinToolkit"
+            text={t.footer.githubLinkText}
+            ariaLabel={t.footer.githubAria}
           />
           <FooterLink
             href="https://t.me/MagnetarManFeed"
             icon={<Send size={18} />}
-            text="Feed Telegram"
-            ariaLabel="Segui il feed Telegram di WinToolkit"
+            text={t.footer.telegramLinkText}
+            ariaLabel={t.footer.telegramAria}
           />
         </div>
       </div>
@@ -57,7 +57,7 @@ export function Footer() {
             href="https://magnetarman.com"
             target="_blank"
             rel="noreferrer"
-            aria-label="Sito web di Magnetarman (apre in una nuova finestra)"
+            aria-label={t.footer.siteAria}
             className="text-cyan-400 hover:text-cyan-300 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-[#050505] rounded px-1"
           >
             Magnetarman
