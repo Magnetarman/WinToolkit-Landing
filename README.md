@@ -66,8 +66,56 @@ The GitHub statistics data is automatically updated every 6 hours via a GitHub A
 
 ### Prerequisites
 
-- Node.js 18+
-- npm 9+
+- Node.js 24 LTS (includes npm 11) — see [Installing Node.js and npm](#installing-nodejs-and-npm-on-windows) below
+- npm 11+
+
+### Installing Node.js and npm on Windows
+
+`npm` ships with Node.js — it cannot be installed on its own. If `npm install`
+fails with `npm : The term 'npm' is not recognized...` (or the same message for
+`node`), Node.js is not installed or its folder is missing from `PATH`. Close
+all terminals, then run **one** of the following:
+
+```powershell
+# Option A — winget (Windows 10/11, recommended if available)
+winget install --id OpenJS.NodeJS.LTS -e
+```
+
+```powershell
+# Option B — manual installer (LTS, 64-bit)
+# Download and run: https://nodejs.org/dist/v24.0.0/node-v24.0.0-x64.msi
+# (keep "Add to PATH" enabled during setup)
+```
+
+```powershell
+# Option C — nvm-windows (switch between multiple Node versions)
+winget install --id CoreyButler.NVMforWindows -e
+# then, in a NEW terminal:
+nvm install 24
+nvm use 24
+```
+
+After installing, open a **new** PowerShell window (existing terminals keep the
+old `PATH`) and verify:
+
+```powershell
+node --version   # expect v24.x.x
+npm --version    # expect 11.x.x
+```
+
+If both commands work but `npm install` still fails with `EPERM` /
+`operation not permitted` on this project folder, delete the stale
+`node_modules` folder and retry:
+
+```powershell
+Remove-Item -Recurse -Force node_modules -ErrorAction SilentlyContinue
+npm cache clean --force
+npm install
+```
+
+> **CI note:** `.github/workflows/update-github-data.yml` uses Node 24
+> (`actions/setup-node` with `node-version: "24"`), so match that version
+> locally to reproduce CI builds.
 
 ### Install Dependencies
 
