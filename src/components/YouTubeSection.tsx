@@ -54,7 +54,7 @@ export function YouTubeSection() {
               <iframe
                 className="absolute top-0 left-0 w-full h-full"
                 src={`https://www.youtube.com/embed/videoseries?list=${PLAYLIST_ID}`}
-                title="Ultimo video dalla playlist WinToolkit"
+                title={t.youtube.iframeTitle}
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
