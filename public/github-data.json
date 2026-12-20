@@ -1,18 +1,14 @@
 {
-  "timestamp": 1797714037115,
+  "timestamp": 1797740434767,
   "data": {
     "stars": 23,
     "openIssues": 3,
     "mainVersion": "2.5.4 (Build 47)",
     "devVersion": "2.6.0 (Build 5)",
-    "pullRequests": 1,
+    "pullRequests": 0,
     "mainCommits": {
-      "total": 77,
+      "total": 78,
       "weekly": [
-        {
-          "date": "2026-07-05",
-          "count": 0
-        },
         {
           "date": "2026-07-12",
           "count": 0
@@ -103,18 +99,18 @@
         },
         {
           "date": "2026-12-13",
+          "count": 1
+        },
+        {
+          "date": "2026-12-20",
           "count": 0
         }
       ],
-      "lastCommit": "2026-10-31T17:08:35Z"
+      "lastCommit": "2026-12-19T22:41:38Z"
     },
     "devCommits": {
-      "total": 2581,
+      "total": 2582,
       "weekly": [
-        {
-          "date": "2026-07-05",
-          "count": 0
-        },
         {
           "date": "2026-07-12",
           "count": 0
@@ -205,10 +201,14 @@
         },
         {
           "date": "2026-12-13",
+          "count": 1
+        },
+        {
+          "date": "2026-12-20",
           "count": 0
         }
       ],
-      "lastCommit": "2026-11-29T13:52:15Z"
+      "lastCommit": "2026-12-19T22:41:58Z"
     },
     "contributors": [
       {
@@ -216,7 +216,7 @@
         "avatar_url": "https://avatars.githubusercontent.com/u/40738529?v=4",
         "html_url": "https://github.com/Magnetarman",
         "contributions": 65,
-        "prs": 21,
+        "prs": 22,
         "issues": 4
       },
       {
@@ -224,7 +224,7 @@
         "avatar_url": "https://avatars.githubusercontent.com/u/45762339?v=4",
         "html_url": "https://github.com/pomodori92",
         "contributions": 0,
-        "prs": 6,
+        "prs": 5,
         "issues": 26
       }
     ]
