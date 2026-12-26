@@ -1,8 +1,8 @@
 {
-  "timestamp": 1798288869208,
+  "timestamp": 1798320791714,
   "data": {
     "stars": 23,
-    "openIssues": 3,
+    "openIssues": 5,
     "mainVersion": "2.5.4 (Build 47)",
     "devVersion": "2.6.0 (Build 5)",
     "pullRequests": 1,
@@ -109,7 +109,7 @@
       "lastCommit": "2026-12-19T22:41:38Z"
     },
     "devCommits": {
-      "total": 2584,
+      "total": 2597,
       "weekly": [
         {
           "date": "2026-07-12",
@@ -205,10 +205,10 @@
         },
         {
           "date": "2026-12-20",
-          "count": 2
+          "count": 15
         }
       ],
-      "lastCommit": "2026-12-25T17:32:46Z"
+      "lastCommit": "2026-12-26T20:38:38Z"
     },
     "contributors": [
       {
@@ -216,7 +216,7 @@
         "avatar_url": "https://avatars.githubusercontent.com/u/40738529?v=4",
         "html_url": "https://github.com/Magnetarman",
         "contributions": 65,
-        "prs": 21,
+        "prs": 24,
         "issues": 4
       },
       {
@@ -224,8 +224,8 @@
         "avatar_url": "https://avatars.githubusercontent.com/u/45762339?v=4",
         "html_url": "https://github.com/pomodori92",
         "contributions": 0,
-        "prs": 6,
-        "issues": 27
+        "prs": 3,
+        "issues": 30
       }
     ]
   }
