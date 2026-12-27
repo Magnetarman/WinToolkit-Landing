@@ -1,10 +1,10 @@
 {
-  "timestamp": 1798375986942,
+  "timestamp": 1798408747102,
   "data": {
-    "stars": 23,
+    "stars": 24,
     "openIssues": 5,
-    "mainVersion": "2.5.4 (Build 47)",
-    "devVersion": "2.6.0 (Build 5)",
+    "mainVersion": "v1.0.0",
+    "devVersion": "latest",
     "pullRequests": 1,
     "mainCommits": {
       "total": 78,
